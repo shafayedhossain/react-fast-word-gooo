@@ -1,16 +1,21 @@
-
+import { Suspense } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 
 import Countries from './components/Countries/Countries'
 import './App.css'
 
+const countriesPromise = fetch('https://openapi.programming-hero.com/api/all')
+.then(res => res.json())
+
 function App() {
 
 
   return (
     <>
-<Countries></Countries>
+  <Suspense fallback ={<p>waiting for loading</p>}>
+    <Countries countriesPromise={countriesPromise}></Countries>
+  </Suspense>
 
       <section id="center">
         
